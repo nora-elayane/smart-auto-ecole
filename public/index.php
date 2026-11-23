@@ -15,7 +15,7 @@ error_reporting(E_ALL);
 
 // Base de données et contrôleurs principaux
 require_once __DIR__ . '/../config/database.php';
-require_once __DIR__ . '/../app/Controllers/AuthController.php'; // 🟢 إضافة الـ AuthController
+require_once __DIR__ . '/../app/Controllers/AuthController.php'; 
 require_once __DIR__ . '/../app/Controllers/HomeController.php';
 require_once __DIR__ . '/../app/Controllers/StudentsController.php'; 
 require_once __DIR__ . '/../app/Controllers/ContratController.php';
@@ -23,6 +23,8 @@ require_once __DIR__ . '/../app/Controllers/EmployeController.php';
 require_once __DIR__ . '/../app/Controllers/VehiculeController.php'; 
 require_once __DIR__ . '/../app/Controllers/PayementController.php'; 
 require_once __DIR__ . '/../app/Controllers/PlanningController.php'; 
+require_once __DIR__ . '/../app/Controllers/ExamenController.php'; 
+
 
 
 // 3. Extraction et nettoyage de l'URI
@@ -114,11 +116,14 @@ $routes = [
     '/planning/store'   => [PlanningController::class, 'store'],
     '/planning/delete'  => [PlanningController::class, 'delete'],
     '/planning/addParticipant'    => [PlanningController::class, 'addParticipant'],
-'/planning/removeParticipant' => [PlanningController::class, 'removeParticipant'],
-'/planning/updatePresence'    => [PlanningController::class, 'updatePresence'],
-'/planning/validate'          => [PlanningController::class, 'validate'],
-'/planning/edit'   => [PlanningController::class, 'edit'],
-'/planning/update' => [PlanningController::class, 'update']
+    '/planning/removeParticipant' => [PlanningController::class, 'removeParticipant'],
+    '/planning/updatePresence'    => [PlanningController::class, 'updatePresence'],
+    '/planning/validate'          => [PlanningController::class, 'validate'],
+    '/planning/edit'   => [PlanningController::class, 'edit'],
+    '/planning/update' => [PlanningController::class, 'update'],
+
+    //Examen 
+    '/exams' => [ExamenController::class , 'index'] 
 
 ];
 
