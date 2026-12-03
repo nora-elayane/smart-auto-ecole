@@ -24,6 +24,8 @@ require_once __DIR__ . '/../app/Controllers/VehiculeController.php';
 require_once __DIR__ . '/../app/Controllers/PayementController.php'; 
 require_once __DIR__ . '/../app/Controllers/PlanningController.php'; 
 require_once __DIR__ . '/../app/Controllers/ExamenController.php'; 
+require_once __DIR__ . '/../app/Controllers/ProfileController.php'; 
+
 
 
 
@@ -123,7 +125,19 @@ $routes = [
     '/planning/update' => [PlanningController::class, 'update'],
 
     //Examen 
-    '/exams' => [ExamenController::class , 'index'] 
+    '/exams' => [ExamenController::class , 'index'] ,
+    '/examens/form' => [ExamenController::class , 'form'] , 
+    '/examens/create' => [ExamenController::class , 'create'] , 
+    '/examens/store' => [ExamenController::class , 'store'] , 
+    '/examens/edit' => [ExamenController::class , 'edit'] , 
+    '/examens/update' => [ExamenController::class , 'update'] ,
+    '/examens/delete' => [ExamenController::class , 'delete'] , 
+    '/examens/resultat' => [ExamenController::class , 'resultat'],
+
+    //Profil
+    '/profile'          => [ProfileController::class, 'index'],
+    '/profile/update'   => [ProfileController::class, 'update'],
+    '/profile/password' => [ProfileController::class, 'password']
 
 ];
 

@@ -1,0 +1,345 @@
+/* =========================================================
+   Smart Auto-École — Module Examens
+   Complète style.css / buttons.css / toast.css
+   (utilise uniquement les variables de style.css)
+   ========================================================= */
+
+.ex-scope {
+  --code-bg: #eff6ff;
+  --code-bd: #2563eb;
+  --code-tx: #1d4ed8;
+  --drv-bg: #f0fdf4;
+  --drv-bd: #16a34a;
+  --drv-tx: #166534;
+}
+
+.ex-stat-gap {
+  margin-bottom: 20px;
+}
+
+/* ---------- Badges ---------- */
+.ex-badge {
+  min-height: 24px;
+  padding: 2px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ex-badge.code {
+  background: var(--code-bg);
+  color: var(--code-tx);
+}
+.ex-badge.conduite {
+  background: var(--drv-bg);
+  color: var(--drv-tx);
+}
+.ex-badge.st-venir {
+  background: #f1f5f9;
+  color: var(--text-secondary);
+}
+.ex-badge.st-saisir {
+  background: #fffbeb;
+  color: var(--warning);
+}
+.ex-badge.st-reussi {
+  background: #f0fdf4;
+  color: var(--success);
+}
+.ex-badge.st-echec {
+  background: #fef2f2;
+  color: var(--danger);
+}
+.ex-cat {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+.ex-try {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.ex-person {
+  font-weight: 600;
+}
+.ex-sub {
+  color: var(--text-light);
+}
+.ex-empty {
+  padding: 28px !important;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+/* ---------- Filtres ---------- */
+.ex-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.ex-tools .form-control {
+  max-width: 260px;
+}
+
+/* ---------- Actions ---------- */
+.ex-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ex-actions form {
+  margin: 0;
+}
+.ex-btn-sm {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+.ex-ok {
+  color: var(--success);
+  border-color: #bbf7d0;
+}
+.ex-ok:hover {
+  background: #f0fdf4;
+}
+.ex-ko {
+  color: var(--danger);
+  border-color: #fecaca;
+}
+.ex-ko:hover {
+  background: #fef2f2;
+}
+
+/* ---------- Parcours du candidat ---------- */
+.ex-parcours {
+  margin-bottom: 18px;
+  padding: 18px 20px;
+}
+.ex-parcours-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.ex-parcours-head small {
+  color: var(--text-light);
+}
+.ex-steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.ex-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: #fafafa;
+}
+.ex-step b {
+  display: block;
+  font-size: 14px;
+}
+.ex-step small {
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+.ex-step-dot {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+.ex-step.is-ok {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+.ex-step.is-ok .ex-step-dot {
+  background: var(--success);
+  color: #fff;
+}
+.ex-step.is-ko {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+.ex-step.is-ko .ex-step-dot {
+  background: var(--danger);
+  color: #fff;
+}
+.ex-step.is-todo {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+.ex-step.is-todo .ex-step-dot {
+  background: #fef3c7;
+}
+
+/* ---------- Formulaire ---------- */
+.ex-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+.ex-form-grid.single {
+  grid-template-columns: minmax(0, 560px);
+}
+.ex-row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.ex-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.ex-type {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.ex-type input {
+  display: none;
+}
+.ex-type label {
+  padding: 11px;
+  text-align: center;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.ex-type input:checked + label.l-conduite {
+  border-color: var(--drv-bd);
+  background: var(--drv-bg);
+  color: var(--drv-tx);
+}
+.ex-type input:checked + label.l-code {
+  border-color: var(--code-bd);
+  background: var(--code-bg);
+  color: var(--code-tx);
+}
+
+.ex-note {
+  padding: 12px 14px;
+  background: var(--primary-light);
+  border-radius: var(--radius-md);
+  color: var(--text-primary, inherit);
+  font-size: 13.5px;
+}
+
+.ex-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.ex-info > div {
+  padding: 10px 12px;
+  background: var(--body-bg);
+  border-radius: var(--radius-md);
+}
+.ex-info small {
+  display: block;
+  color: var(--text-light);
+  font-size: 11.5px;
+}
+.ex-info b {
+  font-size: 14px;
+}
+
+.ex-pick {
+  max-height: 340px;
+  margin-top: 8px;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+.ex-pick label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.ex-pick label:last-child {
+  border-bottom: 0;
+}
+.ex-pick label:hover {
+  background: var(--body-bg);
+}
+.ex-pick label.is-off {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: #fafafa;
+}
+.ex-pick-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ex-why {
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--text-light);
+}
+.ex-why.bad {
+  color: var(--danger);
+}
+.ex-pick small {
+  margin-left: auto;
+  color: var(--text-light);
+}
+.ex-pick-empty {
+  padding: 14px;
+  text-align: center;
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+.ex-error {
+  display: none;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: #fef2f2;
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .ex-form-grid,
+  .ex-row2,
+  .ex-steps,
+  .ex-info {
+    grid-template-columns: 1fr;
+  }
+  .ex-tools .form-control {
+    max-width: none;
+  }
+  .ex-form-actions .btn {
+    flex: 1;
+  }
+}
