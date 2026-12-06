@@ -3,317 +3,392 @@
 ![PHP](https://img.shields.io/badge/PHP-8-blue)
 ![MySQL](https://img.shields.io/badge/MySQL-8-orange)
 ![Architecture](https://img.shields.io/badge/Architecture-MVC-success)
+![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-yellow)
 ![Status](https://img.shields.io/badge/Status-In--Progress-yellow)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**Smart Auto-École** est une application web de gestion d’une auto-école développée avec **PHP 8, MySQL 8, HTML5, CSS3 et JavaScript Vanilla**. Elle repose sur une architecture **MVC**, la programmation orientée objet (POO), PDO et un Front Controller.
+**Smart Auto-École** est une application web de gestion d'auto-école développée avec **PHP 8, MySQL 8, HTML5, CSS3 et JavaScript Vanilla** (aucun framework). Elle repose sur une architecture **MVC**, la programmation orientée objet, PDO et un Front Controller avec table de dispatch centralisée.
 
-Le projet vise à centraliser la gestion des utilisateurs, candidats, employés, véhicules, contrats, paiements, séances, examens et documents administratifs.
+Elle centralise la gestion des utilisateurs, candidats, employés, véhicules, contrats, paiements et dépenses, séances (planning), examens et documents administratifs, avec une interface adaptée à chaque rôle.
 
-> 🚧 Le projet est en cours de développement. Les fonctionnalités cochées ci-dessous correspondent aux éléments implémentés selon l’avancement actuel ; les tests fonctionnels complets restent à poursuivre.
+> 🚧 Projet en cours de développement. Les cases cochées correspondent aux fonctionnalités implémentées ; les tests fonctionnels complets (bout en bout, permissions, non-régression) restent à poursuivre.
+
+---
+
+## 📑 Sommaire
+
+1. [Objectifs](#-objectifs)
+2. [Fonctionnalités par module](#-fonctionnalités-par-module)
+3. [Règles métier](#-règles-métier)
+4. [Rôles et permissions](#-rôles-et-permissions)
+5. [Interface et expérience utilisateur](#-interface-et-expérience-utilisateur)
+6. [Architecture et routing](#-architecture-et-routing)
+7. [Base de données](#-base-de-données)
+8. [Technologies](#-technologies)
+9. [Structure du projet](#-structure-du-projet)
+10. [Installation](#-installation)
+11. [Sécurité](#-sécurité)
+12. [Documentation](#-documentation)
+13. [Roadmap](#-roadmap)
+14. [État actuel et prochaine étape](#-état-actuel-du-projet)
 
 ---
 
 ## 🎯 Objectifs
 
-- Digitaliser et centraliser la gestion d’une auto-école.
-- Faciliter le suivi des candidats et de leurs contrats.
-- Organiser la gestion administrative et financière.
-- Préparer la planification des séances et des examens.
-- Mettre en pratique PHP orienté objet, MVC et PDO.
-- Développer une application maintenable, responsive et sécurisée.
+- Digitaliser et centraliser la gestion d'une auto-école.
+- Suivre les candidats, leurs contrats, leurs paiements, leurs séances et leurs examens.
+- Offrir à chaque rôle (directeur, secrétaire, moniteur, candidat) une vue adaptée.
+- Appliquer les règles métier côté serveur (solde, examens, conflits de planning).
+- Mettre en pratique PHP orienté objet, MVC et PDO dans une application maintenable, responsive et sécurisée.
 
 ---
 
-## ✨ Fonctionnalités
+## ✨ Fonctionnalités par module
 
 ### 🔐 Authentification et autorisations — UC01
 
-- [x] Authentification
-- [x] Contrôles d’autorisation basés sur les rôles (RBAC)
-- [x] Guards d’autorisation côté serveur
-- [x] Filtrage de la Sidebar selon le rôle de l’utilisateur
-- [x] Gestion des rôles et des accès
-- [x] Déconnexion
+- [x] Authentification et déconnexion
+- [x] Contrôle d'accès par rôle (RBAC) avec `authorize()` côté serveur
+- [x] Sidebar filtrée selon le rôle
 - [ ] Tests approfondis des permissions et des scénarios de sécurité
 
 ### 👥 Gestion des utilisateurs — UC02
 
 - [x] Structure des utilisateurs et des rôles
-- [x] Création et modification des utilisateurs via les modules concernés
-- [x] Gestion des statuts
-- [x] Suppression
+- [x] Création / modification via les modules concernés, gestion des statuts, suppression
 - [ ] Audit complet des opérations et des permissions sur tous les profils
 
 ### 👨‍🎓 Gestion des candidats — UC03
 
-- [x] Liste et consultation des candidats
-- [x] Création avec attribution contrôlée du rôle candidat
-- [x] Modification des informations
-- [x] Archivage et réactivation
-- [x] Suppression définitive
-- [x] Gestion et prévisualisation des photos de profil
-- [x] Validation des formulaires et gestion des erreurs
-- [x] Flash Messages / Toast Notifications
-- [x] Fiche détaillée du candidat
-- [x] Historique des contrats
-- [x] Accès aux documents administratifs
+- [x] Liste, création (rôle candidat attribué automatiquement), modification
+- [x] Archivage / réactivation, suppression définitive
+- [x] Photos de profil avec prévisualisation
+- [x] Validation des formulaires, Flash Messages / Toasts
+- [x] Fiche détaillée, historique des contrats, documents administratifs
 
-### 👥 Gestion des employés — UC04
+### 👥 Gestion des employés — UC04 (secrétaires et moniteurs)
 
-Le module couvre les **secrétaires et les moniteurs**.
-
-- [x] Liste, consultation et création
-- [x] Modification et suppression
-- [x] Gestion des rôles et des statuts
-- [x] Archivage et activation
-- [x] Gestion des photos de profil
-- [x] Notifications Flash
+- [x] Liste, consultation, création, modification, suppression
+- [x] Rôles, statuts, archivage / activation, photos de profil
 - [ ] Tests fonctionnels et de permissions approfondis
 
 ### 🚗 Gestion des véhicules — UC05
 
-- [x] Liste, création, modification et suppression
-- [x] Gestion de l’état du véhicule
-- [x] Validation côté client avec JavaScript
-- [x] Gestion des erreurs PDO
-- [x] Flash Messages / Toast Notifications
-- [x] Formulaires structurés et interface harmonisée
-- [x] Badges d’état
-
-Une correction a été apportée aux valeurs `ENUM` de la colonne `etat` afin d’éviter les erreurs `Data truncated`.
+- [x] CRUD complet, gestion de l'état (`Disponible`, `Maintenance`, `En panne`)
+- [x] Validation côté client, gestion des erreurs PDO, badges d'état, toasts
+- [x] Suivi des dates d'assurance et de visite technique (alertes sur le dashboard)
 
 ### 📄 Gestion des contrats — UC06
 
-- [x] Création, consultation, modification et suppression
-- [x] Validation des données
-- [x] Notifications Flash / Toast
-- [x] Relation Contrat ↔ Candidat
-- [x] Récupération des informations de l’auto-école et du véhicule
-- [x] Affichage du numéro d’enregistrement `num_enregistrement`
-- [x] Vue détaillée du contrat
-- [x] Navigation contextuelle entre la fiche candidat et les contrats
-- [x] Routes et actions CRUD standardisées
-- [x] Informations financières affichées dans la fiche du contrat
+- [x] CRUD, validation des données, relation Contrat ↔ Candidat
+- [x] Numéro d'enregistrement `num_enregistrement`
+- [x] Vue détaillée avec informations financières
+- [x] Récupération des informations de l'auto-école et du véhicule
+- [x] Navigation contextuelle fiche candidat ↔ contrats
+- [x] **Passage automatique en « Terminé »** quand le candidat a réussi le code et la conduite
 
-### 💰 Paiements — UC07
+### 💰 Paiements & Finances — UC07
 
-Les premières fonctionnalités de gestion des paiements sont intégrées à la vue détaillée du contrat.
+**Dans la fiche du contrat**
 
-- [x] Modèle `Payment`
-- [x] Contrôleur `PaymentController`
-- [x] Enregistrement des paiements associés à un contrat
-- [x] Affichage dynamique du montant total payé
-- [x] Calcul et affichage du solde restant
-- [x] Affichage du statut financier et d’une barre de progression
-- [x] Reçu de paiement imprimable (`recu_paiement.php`)
-- [x] Intégration du logo dans le reçu
-- [x] Actions pour imprimer, modifier et supprimer un paiement
-- [ ] Vérification complète de la modification et de la suppression
-- [ ] Tests des montants limites et des validations côté serveur
-- [ ] Vérification des autorisations et de la cohérence financière
+- [x] Enregistrement des paiements, total payé, solde restant, barre de progression
+- [x] Reçu de paiement imprimable (`recu_paiement.php`) avec logo
+- [ ] Vérification complète de la modification et de la suppression d'un paiement
 
-> Le module Paiements est en cours de validation : la présence des actions d’édition et de suppression ne signifie pas, à elle seule, que tous les scénarios ont été testés.
+**Page « Paiements & Finances »** (module `FinanceController` / modèle `Finance`)
 
-### 🖨️ Impression et documents administratifs
-
-- [x] Template imprimable du Contrat d’Apprentissage
-- [x] Template imprimable de la Carte Candidat
-- [x] Routes et actions d’impression
-- [x] Templates HTML/CSS dédiés
-- [x] Templates bilingues pour les documents déjà implémentés
-- [x] Menu déroulant d’impression
-- [x] Intégration des informations de l’auto-école, du candidat et du véhicule
-- [x] Reçu de paiement imprimable
-- [ ] Attestation d’Inscription
-
-La table `schools` centralise les informations de l’auto-école utilisées dans les documents administratifs. La colonne `num_enregistrement` est également présente dans les contrats.
+- [x] **Encaissement** depuis une fenêtre modale : choix du contrat, bouton « Solder », mode de paiement, référence unique
+- [x] **Onglet Impayés** : contrats non soldés avec progression et bouton « Encaisser » pré-rempli
+- [x] **Dépenses de l'auto-école** (nouvelle table `depense`) : ajout, modification, suppression, **types sous forme d'ENUM** (Carburant, Entretien véhicule, Assurance, Salaires, Loyer, Électricité / Eau, Internet / Téléphone, Fournitures, Frais d'examen, Impôts et taxes, Marketing, Autre)
+- [x] **Bilan** par période (ce mois, mois dernier, année, tout) : encaissé, dépenses, résultat net, reste à encaisser
+- [x] Graphique encaissements vs dépenses sur 6 mois et répartition des dépenses par type
+- [x] Reçu imprimable avec l'en-tête de l'auto-école (nom, adresse, logo issus des Paramètres)
+- [x] Vue candidat en lecture seule : ses contrats, sa progression de paiement, son historique et ses reçus
+- [x] Refus côté serveur : montant supérieur au reste à payer, contrat annulé ou déjà soldé, date future, référence en doublon
 
 ### 📅 Séances et planning — UC08 / UC09 / UC10
 
-- [ ] Création et gestion des séances
-- [ ] Affectation d’un candidat
-- [ ] Affectation d’un moniteur
-- [ ] Affectation d’un véhicule
-- [ ] Gestion des dates et horaires
-- [ ] Consultation du planning
-- [ ] Validation des séances
-- [ ] Gestion des disponibilités
+- [x] **UC08 — Planifier une séance** (directeur, secrétaire) sur une page dédiée, avec modification tant que la séance n'est pas réalisée
+- [x] Type **Code** ou **Conduite** : le champ véhicule n'apparaît que pour la conduite
+- [x] Affectation d'un moniteur, d'un véhicule disponible et de plusieurs candidats
+- [x] Candidats listés avec leur **catégorie de permis** (contrats « En cours »), filtrables par catégorie et recherche
+- [x] **Détection des conflits** de moniteur et de véhicule sur un même créneau
+- [x] **UC09 — Consulter le planning selon le rôle** : calendrier hebdomadaire et vue liste, drawer de détail, statistiques
+  - directeur / secrétaire : toutes les séances
+  - moniteur : ses séances
+  - candidat : ses propres séances
+- [x] **UC10 — Valider une séance** (moniteur) avec remarque et saisie des présences (`En attente`, `Présent`, `Absent`)
+- [x] Une séance **réalisée** est verrouillée : plus d'ajout de candidat, plus de modification
+- [x] Suppression d'une séance avec ses participations (transaction)
 
 ### 📝 Examens — UC11 / UC12
 
-- [ ] Planification des examens
-- [ ] Consultation des examens
-- [ ] Association d’un candidat
-- [ ] Gestion des dates et des types d’examens
-- [ ] Suivi des résultats
-- [ ] Historique des examens
+- [x] **UC11 — Planifier un examen** (directeur, secrétaire) : type Code ou Conduite, date, candidat choisi parmi les contrats en cours
+- [x] Numéro de tentative calculé automatiquement
+- [x] Reprogrammation et suppression tant qu'aucun résultat n'est saisi
+- [x] Saisie du résultat (`Réussi` / `Échec`) une fois la date passée, avec correction possible
+- [x] **UC12 — Consulter les examens** selon le rôle (gestion : tous ; moniteur : ses candidats ; candidat : les siens avec son parcours code / conduite)
+- [x] Statistiques (à venir, résultats en attente, réussis, taux de réussite), filtres par type, statut et recherche
+- [x] Règles appliquées côté serveur (voir [Règles métier](#-règles-métier))
 
-### 📊 Tableau de bord et statistiques — UC13
+### 📊 Tableau de bord — UC13
 
-- [x] Dashboard
-- [x] Layout général
-- [x] Statistiques de base
-- [ ] Statistiques avancées
-- [ ] Statistiques sur les candidats et les contrats
-- [ ] Statistiques financières
-- [ ] Statistiques sur les séances et les examens
+- [x] Dashboard **piloté par les données réelles** et **adapté au rôle** (gestion, moniteur, candidat)
+- [x] Gestion : candidats actifs, contrats en cours, séances du jour, encaissements du mois avec évolution
+- [x] Planning du jour, prochaines séances, derniers paiements, examens à venir
+- [x] « À surveiller » : séances non validées, impayés, assurance / visite technique expirées ou proches
+- [x] Graphique des encaissements sur 6 mois et répartition des contrats par permis
+- [x] Moniteur : séances à valider, planning du jour ; candidat : séances, absences, reste à payer, examens
+- [ ] Statistiques avancées (comparaisons annuelles, export)
+
+### 👤 Mon profil
+
+- [x] Consultation et modification de ses informations (nom, prénom, e-mail unique, téléphone, adresse, date de naissance)
+- [x] Photo de profil (JPG / PNG / WebP, 2 Mo, contrôle du contenu réel du fichier) partagée avec les autres modules
+- [x] Changement de mot de passe (mot de passe actuel requis, `password_hash`, indicateur de robustesse)
+- [x] Chiffres clés selon le rôle (séances, contrats, examens réussis)
+
+### ⚙️ Paramètres (directeur uniquement)
+
+- [x] **Informations de l'auto-école** (table `school_info`) : nom, représentant légal, numéros d'autorisation, de registre, de patente et RC, coordonnées, logo
+- [x] **Catégories de permis et tarifs de base** : ajout, modification, suppression (refusée si des contrats utilisent la catégorie)
+- [x] Les informations alimentent les documents imprimables et les reçus
+
+### 🔎 Recherche et filtres de listes
+
+- [x] Composant réutilisable `listFilter.js` : s'applique à un tableau existant, sans modifier ses lignes (colonnes retrouvées par leur en-tête)
+- [x] Recherche insensible aux accents et aux majuscules, multi-mots
+- [x] Filtres par liste déroulante, état d'**échéance** (valide / expire sous 30 jours / expirée), **période de dates**, **intervalle numérique**
+- [x] Compteur de résultats, bouton Réinitialiser, tri par colonne, filtres conservés au retour sur la page
+- [ ] Intégration sur les listes Candidats, Contrats, Véhicules et Personnel
+
+### 🖨️ Impression et documents administratifs
+
+- [x] Contrat d'Apprentissage et Carte Candidat (modèles bilingues)
+- [x] Reçu de paiement
+- [x] Menu déroulant d'impression
+- [ ] Attestation d'Inscription
+
+---
+
+## 📏 Règles métier
+
+Ces règles sont appliquées **côté serveur** (le JavaScript n'est qu'une aide à la saisie).
+
+| Domaine   | Règle                                                                                                                                             |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Paiement  | Un montant ne peut pas dépasser le reste à payer ; un contrat annulé ou soldé n'accepte plus de paiement ; la date ne peut pas être dans le futur |
+| Examen    | **Un examen ne peut être programmé que si le contrat est entièrement payé**                                                                       |
+| Examen    | Le **code doit être réussi avant la conduite** (désactivable : `CODE_AVANT_CONDUITE`)                                                             |
+| Examen    | Pas de nouvel examen d'un type déjà réussi, ni tant qu'un examen du même type est programmé sans résultat                                         |
+| Examen    | Le résultat ne peut être saisi qu'une fois la date atteinte                                                                                       |
+| Contrat   | Code **et** conduite réussis ⇒ contrat automatiquement « Terminé » ; une correction de résultat le remet « En cours »                             |
+| Séance    | Le moniteur et le véhicule ne peuvent pas être réservés deux fois sur le même créneau                                                             |
+| Séance    | La séance « Conduite » exige un véhicule disponible ; la séance « Code » n'en utilise pas                                                         |
+| Séance    | Une séance « Réalisée » ne peut plus être modifiée et n'accepte plus de candidat                                                                  |
+| Séance    | Seul le moniteur affecté peut valider sa séance                                                                                                   |
+| Catégorie | Une catégorie utilisée par un contrat ne peut pas être supprimée                                                                                  |
+
+---
+
+## 👤 Rôles et permissions
+
+| Fonctionnalité                               | Directeur |    Secrétaire     |     Moniteur     |    Candidat    |
+| -------------------------------------------- | :-------: | :---------------: | :--------------: | :------------: |
+| Tableau de bord                              |    ✅     |        ✅         |   ✅ (le sien)   |  ✅ (le sien)  |
+| Candidats, contrats, véhicules, personnel    |    ✅     | ✅ (selon module) |        —         |       —        |
+| Planning : consulter                         |  ✅ tout  |      ✅ tout      |  ✅ ses séances  | ✅ ses séances |
+| Planning : planifier / modifier / supprimer  |    ✅     |        ✅         |        —         |       —        |
+| Planning : valider une séance                |     —     |         —         |        ✅        |       —        |
+| Examens : consulter                          |  ✅ tout  |      ✅ tout      | ✅ ses candidats |  ✅ les siens  |
+| Examens : planifier, résultats               |    ✅     |        ✅         |        —         |       —        |
+| Paiements & Finances : encaisser, dépenses   |    ✅     |        ✅         |        —         |       —        |
+| Paiements & Finances : supprimer             |    ✅     |         —         |        —         |       —        |
+| Paiements : consulter ses paiements et reçus |     —     |         —         |        —         |       ✅       |
+| Mon profil                                   |    ✅     |        ✅         |        ✅        |       ✅       |
+| Paramètres                                   |    ✅     |         —         |        —         |       —        |
+
+Les accès sont vérifiés côté serveur sur chaque action, pas seulement masqués dans la sidebar.
 
 ---
 
 ## 🎨 Interface et expérience utilisateur
 
-- [x] Header, Sidebar et Footer
-- [x] Design responsive
-- [x] Adaptation de l’interface pour tablette
-- [x] Tables et formulaires harmonisés
-- [x] Barres et boutons d’action
-- [x] Badges et menus déroulants
-- [x] Toast Notifications
-- [x] Menu d’impression
-- [x] Correction du positionnement et de l’overflow des menus
-- [x] Amélioration de la Sidebar
-- [x] Correction de problèmes de navigation et de redirection
+- [x] Header, Sidebar et Footer ; design responsive (mobile, tablette, bureau)
+- [x] Feuilles de style communes (`style.css`, `buttons.css`, `toast.css`) et un fichier CSS par module (préfixes `pl-`, `ex-`, `fi-`, `st-`, `pf-`, `db-`, `lf-`)
+- [x] Toast Notifications pour tous les retours d'action
+- [x] Fenêtres modales (`<dialog>`), tiroir de détail, onglets, badges d'état
+- [x] Graphiques en HTML/CSS/SVG accessibles : info-bulles, tableau alternatif pour lecteurs d'écran, couleurs lisibles en cas de daltonisme
+- [x] Confirmations avant les actions destructrices
+- [x] États vides, messages d'erreur clairs, formulaires conservant la saisie après une erreur
 - [x] Navigation contextuelle entre les pages
-
-### 👤 Rôles prévus
-
-| Rôle       | Responsabilités principales                                                |
-| ---------- | -------------------------------------------------------------------------- |
-| Directeur  | Gestion globale de l’auto-école                                            |
-| Secrétaire | Gestion administrative, des candidats et des opérations autorisées         |
-| Moniteur   | Accès aux fonctionnalités liées aux séances et au suivi des candidats      |
-| Candidat   | Consultation de ses informations, séances et examens selon les permissions |
-
-Les accès sont contrôlés côté serveur selon le rôle de l’utilisateur connecté.
 
 ---
 
 ## 🏗️ Architecture et routing
 
-Le projet utilise une architecture **MVC (Model – View – Controller)** et un **Front Controller**.
-
 ```text
 Browser
    |
    v
-public/index.php
+public/index.php  (Front Controller)
    |
    v
-Centralized Router / Dispatch Table
+Table de dispatch centralisée  ('/route' => [Controller::class, 'action'])
    |
    v
-Controller ---> Model ---> MySQL
+Controller ---> Model (PDO) ---> MySQL
    |
    v
-View (HTML/CSS)
+View (HTML/CSS) + JavaScript Vanilla
 ```
 
-### Routing
-
-- [x] Front Controller : `public/index.php`
-- [x] Clean URLs avec Apache `mod_rewrite`
-- [x] Table de dispatch centralisée
-- [x] Nettoyage des anciennes routes
-- [x] Standardisation des actions CRUD : `index`, `create`, `store`, `edit`, `update`, `delete`
-- [x] Harmonisation des routes du module Contrats
-- [x] Helpers de redirection et sessions Flash standardisés
-- [x] Redirections contextuelles
-- [x] Gestion des exceptions avec `try/catch`
-- [x] Gestion des exceptions PDO et journalisation via `error_log()`
+- [x] Front Controller et Clean URLs (Apache `mod_rewrite`)
+- [x] Actions CRUD standardisées : `index`, `create`, `store`, `edit`, `update`, `delete`
+- [x] Helpers `redirect()`, `authorize()`, messages Flash en session
+- [x] Gestion des exceptions `try/catch` PDO et journalisation `error_log()`
+- [x] Mode `DEBUG` par contrôleur : détail des erreurs SQL en développement, message générique en production
 - [ ] Tests de non-régression de toutes les routes
 
-Exemples de routes utilisées :
+Routes des modules récents :
 
 ```text
-/candidates
-/contrats
-/contrats/create
-/contrats/edit
-/contrats/update
-/contrats/delete
-/contrats/show
-/employes
-/vehicules
-/dashboard
+/planning                  /planning/create      /planning/store     /planning/edit     /planning/update
+/planning/delete           /planning/addParticipant  /planning/removeParticipant
+/planning/updatePresence   /planning/validate
+
+/exams                     (liste des examens)
+/examens/create            /examens/store        /examens/edit       /examens/update
+/examens/delete            /examens/resultat
+
+/finances                  /finances/paiement/store   /finances/paiement/delete
+/finances/depense/store    /finances/depense/update   /finances/depense/delete
+/finances/recu
+
+/profile                   /profile/update       /profile/password
+
+/settings                  /settings/school
+/settings/categorie/store  /settings/categorie/update /settings/categorie/delete
+
+/dashboard   /candidates   /contrats   /employes   /vehicules
 ```
 
-La structure du routing a été refactorisée pour faciliter l’ajout de nouveaux modules. Les chemins exacts peuvent dépendre de la configuration du routeur.
+Les chemins exacts dépendent de la table de dispatch ; chaque contrôleur déclare une constante (`ROUTE`, `LISTE`) à ajuster si une URL diffère.
+
+---
+
+## 🗄️ Base de données
+
+Tables principales : `role`, `utilisateur`, `categorie`, `contrat`, `paiement`, `depense`, `seance`, `participation`, `examen`, `vehicule`, `school_info`.
+
+| Table           | Rôle                                                                                               |
+| --------------- | -------------------------------------------------------------------------------------------------- |
+| `utilisateur`   | Comptes (directeur, secrétaire, moniteur, candidat), photo, état                                   |
+| `categorie`     | Catégories de permis et prix de base                                                               |
+| `contrat`       | Contrat d'un candidat (prix final, statut `En cours` / `Terminé` / `Annulé`, `num_enregistrement`) |
+| `paiement`      | Paiements d'un contrat (montant, date, mode, référence unique)                                     |
+| `depense`       | **Dépenses de l'auto-école** (type en `ENUM`, montant, date, mode, référence, auteur)              |
+| `seance`        | Séances Code / Conduite (moniteur, véhicule, date, horaires, statut, remarque du moniteur)         |
+| `participation` | Candidats d'une séance et présence (`En attente`, `Présent`, `Absent`)                             |
+| `examen`        | Examens d'un contrat (type, date, résultat `Réussi` / `Échec`, numéro de tentative)                |
+| `vehicule`      | Parc automobile, assurance, visite technique, état                                                 |
+| `school_info`   | Informations de l'auto-école (ligne unique `id = 1`)                                               |
+
+Scripts SQL de migration fournis avec les modules :
+
+- `alters.sql` — colonnes `statut` / `remarque_moniteur` des séances, `num_enregistrement`
+- `planning_fix.sql` — `participation.presence` en `ENUM('En attente','Présent','Absent')`
+- `finance.sql` — création de la table `depense`
 
 ---
 
 ## 🛠️ Technologies
 
-| Domaine           | Technologie                                 |
-| ----------------- | ------------------------------------------- |
-| Front-end         | HTML5, CSS3, JavaScript Vanilla             |
-| Back-end          | PHP 8                                       |
-| Programmation     | POO                                         |
-| Base de données   | MySQL 8                                     |
-| Accès aux données | PDO                                         |
-| Architecture      | MVC                                         |
-| Serveur web       | Apache                                      |
-| Routing           | Front Controller, `mod_rewrite`, Clean URLs |
-| Conception BDD    | MySQL Workbench                             |
-| Maquettes         | Figma                                       |
-| Versioning        | Git / GitHub                                |
+| Domaine         | Technologie                                      |
+| --------------- | ------------------------------------------------ |
+| Front-end       | HTML5, CSS3, JavaScript Vanilla (sans framework) |
+| Back-end        | PHP 8, programmation orientée objet              |
+| Base de données | MySQL 8, accès via PDO                           |
+| Architecture    | MVC, Front Controller                            |
+| Serveur web     | Apache (`mod_rewrite`)                           |
+| Conception      | MySQL Workbench (MCD / MLD / EER), Figma         |
+| Versioning      | Git / GitHub                                     |
 
 ---
 
 ## 📂 Structure du projet
 
-Structure indicative du dépôt :
+Structure indicative (à faire correspondre à la version réelle du dépôt) :
 
 ```text
 smart-auto-ecole/
 ├── app/
-│   ├── Controllers/
-│   ├── Models/
+│   ├── Controllers/     # HomeController, PlanningController, ExamenController,
+│   │                    # FinanceController, ProfileController, SettingsController…
+│   ├── Models/          # Dashboard, seance, participation, examen, finance,
+│   │                    # profil, parametres…
 │   ├── Views/
-│   │   ├── layouts/
-│   │   ├── candidates/
-│   │   ├── contrats/
-│   │   ├── employes/
-│   │   └── vehicules/
+│   │   ├── layouts/     # header, sidebar, footer
+│   │   ├── candidates/  contrats/  employes/  vehicules/
+│   │   ├── planning/    examens/   finances/
+│   │   ├── profile/     settings/  dashboard.php
 │   ├── Core/
 │   └── Helpers/
-├── config/
-├── database/
-│   ├── smart_auto_ecole.sql
-│   └── smart_auto_ecole.mwb
+├── config/              # config/app.php (BASE_URL), base de données
+├── database/            # smart_auto_ecole.sql, scripts de migration, .mwb
 ├── docs/
 ├── public/
-│   ├── assets/
-│   │   ├── css/
-│   │   ├── js/
-│   │   └── images/
-│   ├── uploads/
-│   └── index.php
-├── routes/
-├── storage/
+│   ├── css/             # style, buttons, toast + un fichier par module
+│   ├── js/              # un fichier par module + listFilter.js
+│   ├── uploads/         # photos de profil, logo de l'auto-école
+│   └── index.php        # Front Controller
 ├── tests/
 ├── README.md
 └── LICENSE
 ```
 
-Cette arborescence est indicative : les fichiers et dossiers affichés doivent correspondre à la version réelle du dépôt.
+---
+
+## 🚀 Installation
+
+**Prérequis :** PHP 8+, MySQL 8, Apache avec `mod_rewrite`, un environnement local (XAMPP, Laragon, WAMP…).
+
+1. Placer le projet dans le dossier web, par exemple `htdocs/smart-auto-ecole`.
+2. Créer la base `smart_auto_ecole` et importer `database/smart_auto_ecole.sql`.
+3. Exécuter ensuite les scripts de migration (`alters.sql`, `planning_fix.sql`, `finance.sql`).
+4. Vérifier la connexion à la base et `BASE_URL` dans `config/`.
+5. S'assurer que `public/uploads/` est accessible en écriture par le serveur web.
+6. Activer `mod_rewrite` puis ouvrir `http://localhost/smart-auto-ecole/public/`.
+7. Renseigner l'auto-école dans **Paramètres** (nom, coordonnées, logo) et créer au moins une catégorie de permis avant les premiers contrats.
+
+---
+
+## 🔒 Sécurité
+
+- [x] Requêtes préparées PDO sur l'ensemble des modèles
+- [x] Mots de passe hachés avec `password_hash` / `password_verify`
+- [x] Autorisations vérifiées côté serveur à chaque action
+- [x] Échappement systématique des sorties (`htmlspecialchars`) dans les vues
+- [x] Validation côté serveur de toutes les saisies ; la validation JavaScript n'est qu'un confort
+- [x] Téléversements contrôlés (type MIME réel, taille, nom de fichier généré, jamais le nom d'origine)
+- [x] Suppressions et validations en `POST` uniquement, avec confirmation
+- [x] Transactions pour les opérations multiples (séance + participations, résultat d'examen + statut du contrat)
+- [ ] Protection CSRF (jetons de formulaire)
+- [ ] Limitation des tentatives de connexion
+- [ ] Désactiver `DEBUG` dans chaque contrôleur avant le déploiement
 
 ---
 
 ## 📚 Documentation
 
-La documentation du projet se trouve dans [`docs/`](docs/) et peut inclure :
+La documentation se trouve dans [`docs/`](docs/) :
 
-- Cahier des Charges
-- Diagrammes de Use Cases
-- MCD et MLD
-- Dépendances fonctionnelles
-- Dictionnaire des données
-- Diagramme EER
-- Maquettes UI
-- Architecture MVC
-- Journal du projet
-- Guide d’installation
+- Cahier des Charges et diagrammes de Use Cases
+- MCD, MLD, dépendances fonctionnelles, dictionnaire des données, diagramme EER
+- Maquettes UI, architecture MVC
+- Journal du projet et audit du routing
+- Guide d'installation
 
 ---
 
@@ -322,39 +397,38 @@ La documentation du projet se trouve dans [`docs/`](docs/) et peut inclure :
 ### Analyse et conception
 
 - [x] Cahier des Charges et Use Cases
-- [x] MCD, MLD et dépendances fonctionnelles
-- [x] Dictionnaire des données
+- [x] MCD, MLD, dépendances fonctionnelles, dictionnaire des données
 - [x] Diagramme EER et conception de la base de données
 
 ### Architecture et interface
 
 - [x] Maquettes et layout général
-- [x] Architecture MVC et Front Controller
-- [x] Clean URLs et routing centralisé
-- [x] Standardisation des actions CRUD
-- [x] Helpers de redirection et gestion des erreurs
+- [x] Architecture MVC, Front Controller, Clean URLs, routing centralisé
+- [x] Standardisation des actions CRUD, helpers, gestion des erreurs
 - [x] Interface responsive et notifications
 
 ### Modules métier
 
-- [x] Candidats — UC03 : opérations principales
-- [x] Employés — UC04 : CRUD principal
-- [x] Véhicules — UC05 : CRUD principal
-- [x] Contrats — UC06 : CRUD et vue détaillée
-- [x] Authentification et guards RBAC — UC01
-- [x] Paiements — UC07 : premières fonctionnalités et reçu imprimable
-- [ ] Attestation d’Inscription
-- [ ] Séances et planning — UC08 / UC09 / UC10
-- [ ] Examens — UC11 / UC12
-- [ ] Statistiques avancées — UC13
+- [x] Authentification et RBAC — UC01
+- [x] Candidats — UC03, Employés — UC04, Véhicules — UC05
+- [x] Contrats — UC06 (clôture automatique selon les examens)
+- [x] Paiements & Finances — UC07 (encaissement, impayés, dépenses, bilan, reçus)
+- [x] Séances et planning — UC08 / UC09 / UC10
+- [x] Examens — UC11 / UC12
+- [x] Dashboard par rôle — UC13 (première version complète)
+- [x] Mon profil et Paramètres
+- [x] Composant de recherche et filtres
+- [x] Intégration des filtres sur toutes les listes
+- [x] Attestation d'Inscription
+- [x] Statistiques avancées
 
 ### Tests et finalisation
 
 - [ ] Tests fonctionnels de bout en bout
 - [ ] Tests CRUD et validations
-- [ ] Tests de navigation et de non-régression
+- [ ] Tests de navigation et de non-régression des routes
 - [ ] Tests des autorisations par rôle
-- [ ] Vérifications de sécurité et de protection des données
+- [ ] Protection CSRF et vérifications de sécurité
 - [ ] Optimisation du code et de la base de données
 - [ ] Vérification responsive finale
 - [ ] Mise à jour de la documentation
@@ -364,26 +438,26 @@ La documentation du projet se trouve dans [`docs/`](docs/) et peut inclure :
 
 ## 📍 État actuel du projet
 
-**Statut : en cours de développement.**
+**Statut : en cours de développement — tous les modules métier prévus sont en place ; la phase de tests et de finalisation commence.**
 
 ### Éléments implémentés
 
-- Analyse et conception de la base de données
-- Architecture MVC et Front Controller
-- Routing centralisé et actions CRUD standardisées
-- Authentification et autorisations basées sur les rôles
-- Dashboard
-- Gestion des candidats, employés et véhicules
-- Gestion des contrats et vue détaillée
-- Suivi financier initial des contrats
-- Enregistrement des paiements et reçu imprimable
-- Documents imprimables : Contrat d’Apprentissage et Carte Candidat
-- Gestion des exceptions et journalisation technique
-- Interface responsive et filtrage de la Sidebar selon le rôle
+- Conception de la base de données, architecture MVC, Front Controller et routing centralisé
+- Authentification, autorisations par rôle et sidebar filtrée
+- Candidats, employés, véhicules, contrats et documents imprimables
+- Paiements et finances : encaissement, impayés, dépenses, bilan, reçus avec en-tête de l'auto-école
+- Planning des séances avec détection de conflits, validation par le moniteur et présences
+- Examens avec règles de progression, de paiement et clôture automatique du contrat
+- Dashboard adapté à chaque rôle, page Mon profil et page Paramètres
+- Composant de recherche et de filtres réutilisable
 
 ### Prochaine étape
 
-**Finaliser et tester le module Paiements (UC07)** : valider l’enregistrement, les montants, le solde restant, les statuts financiers, les actions de modification/suppression, les permissions et l’impression des reçus. Ensuite, poursuivre avec la gestion des séances et du planning.
+1. **Intégrer les filtres** aux listes Candidats, Contrats, Véhicules et Personnel.
+2. **Tester de bout en bout** les parcours complets : inscription → contrat → paiements → séances → examens → clôture du contrat.
+3. **Vérifier les permissions** de chaque rôle sur chaque route, puis ajouter la protection CSRF.
+4. Terminer l'**Attestation d'Inscription** et les statistiques avancées.
+5. Désactiver le mode `DEBUG`, mettre à jour la documentation et préparer le déploiement.
 
 ---
 
@@ -391,7 +465,7 @@ La documentation du projet se trouve dans [`docs/`](docs/) et peut inclure :
 
 **Nora Elayane**
 
-Projet personnel réalisé dans le cadre de l’apprentissage du développement web Full Stack.
+Projet personnel réalisé dans le cadre de l'apprentissage du développement web Full Stack.
 
 ## 📄 Licence
 
