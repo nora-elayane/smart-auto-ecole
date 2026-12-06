@@ -22,7 +22,7 @@
             }, 3000);
         </script>
     <?php endif; ?>
-
+ <link rel="stylesheet" href="<?= BASE_URL ?>/css/filters.css">
     <div class="card-header" style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center;">
         <div>
             <h1 style="font-size: 22px; font-weight: 700; color: var(--text-primary); margin: 0;">Fiche Candidat</h1>
@@ -210,6 +210,19 @@
         </div>
     </div>
 </div>
+<script src="<?= BASE_URL ?>/js/listFilter.js"></script>
+<script>
+ListFilter.init({
+  table: '.table', noun: 'contrat',
+  search: 'Rechercher (candidat, n° d\'enregistrement…)',
+  filters: [
+    { col: 'Statut' },                                      // En cours / Terminé / Annulé
+    { col: 'Permis' },                                      // ou 'Catégorie'
+    { col: 'Date', type: 'date' },                          // période du … au …
+    { col: 'Prix', type: 'number' }                         // min / max
+  ]
+});
+</script>
 
 <script src="/smart-auto-ecole/public/js/table-actions.js"></script>
 

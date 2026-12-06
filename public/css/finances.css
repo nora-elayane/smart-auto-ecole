@@ -1,0 +1,502 @@
+/* =========================================================
+   Smart Auto-École — Paiements & Finances
+   Complète style.css / buttons.css / toast.css
+   (utilise uniquement les variables de style.css)
+   Couleurs du graphique : bleu (encaissé) / orange (dépenses) — lisibles en daltonisme.
+   ========================================================= */
+
+.fi-scope {
+  --in: var(--primary);
+  --out: #d97706;
+}
+.fi-scope .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.fi-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.fi-head-actions .form-control {
+  min-width: 150px;
+}
+.fi-stat-gap {
+  margin-bottom: 20px;
+}
+.fi-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.fi-nowrap {
+  white-space: nowrap;
+}
+.fi-pos {
+  color: var(--success);
+}
+.fi-neg {
+  color: var(--danger);
+}
+.fi-warn {
+  color: var(--warning);
+}
+.fi-sub-line {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+.fi-link-card {
+  text-decoration: none;
+  color: inherit;
+  transition:
+    box-shadow var(--transition),
+    transform var(--transition);
+}
+.fi-link-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+.fi-banner {
+  margin-bottom: 16px;
+  padding: 11px 16px;
+  border: 1px solid #bbf7d0;
+  border-radius: var(--radius-md);
+  background: #f0fdf4;
+  color: var(--success);
+  font-weight: 600;
+  font-size: 14px;
+}
+.fi-banner a {
+  margin-left: 8px;
+  color: var(--primary);
+}
+
+/* ---------- Badges ---------- */
+.fi-badge {
+  min-height: 24px;
+  padding: 2px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.fi-badge.st-ok {
+  background: #f0fdf4;
+  color: var(--success);
+}
+.fi-badge.st-warn {
+  background: #fffbeb;
+  color: var(--warning);
+}
+.fi-badge.st-type {
+  background: #f1f5f9;
+  color: var(--text-primary, inherit);
+}
+.fi-cat {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+.fi-sub {
+  color: var(--text-light);
+}
+.fi-person {
+  font-weight: 600;
+}
+.fi-amount {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.fi-empty {
+  padding: 26px !important;
+  text-align: center;
+  color: var(--text-secondary);
+}
+.fi-h2 {
+  margin: 24px 0 12px;
+}
+
+/* ---------- Graphiques ---------- */
+.fi-charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.fi-card {
+  padding: 20px 22px;
+}
+.fi-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.fi-legend {
+  display: flex;
+  gap: 14px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+.fi-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 3px;
+}
+.k-in {
+  background: var(--in);
+}
+.k-out {
+  background: var(--out);
+}
+
+.fi-chart {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  height: 230px;
+}
+.fi-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 24px;
+  text-align: right;
+  font-size: 11px;
+  color: var(--text-light);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.fi-plot {
+  position: relative;
+}
+.fi-grid {
+  position: absolute;
+  inset: 0 0 24px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.fi-grid i {
+  display: block;
+  height: 1px;
+  background: #eef2f7;
+}
+.fi-cols {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 8px;
+}
+.fi-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  outline: none;
+  cursor: default;
+}
+.fi-pair {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+}
+.fi-b {
+  width: 100%;
+  max-width: 20px;
+  min-height: 0;
+  border-radius: 4px 4px 0 0;
+  transition: opacity 0.15s;
+}
+.fi-b.in {
+  background: var(--in);
+}
+.fi-b.out {
+  background: var(--out);
+}
+.fi-cols:hover .fi-col:not(:hover) .fi-b,
+.fi-cols:focus-within .fi-col:not(:focus) .fi-b {
+  opacity: 0.45;
+}
+.fi-x {
+  height: 24px;
+  line-height: 24px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.fi-col.cur .fi-x {
+  color: var(--text-primary, inherit);
+  font-weight: 700;
+}
+.fi-tip {
+  position: absolute;
+  top: -8px;
+  transform: translate(-50%, -100%);
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+  z-index: 5;
+}
+.fi-tip.on {
+  opacity: 1;
+}
+
+.fi-hbars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fi-hb-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+.fi-hb-top b {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.fi-hb {
+  height: 8px;
+  border-radius: 999px;
+  background: #eef2f7;
+  overflow: hidden;
+}
+.fi-hb i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--out);
+}
+
+/* ---------- Onglets, filtres, tableaux ---------- */
+.fi-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border-color);
+  overflow-x: auto;
+}
+.fi-tabs button {
+  padding: 10px 16px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.fi-tabs button span {
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  font-size: 11.5px;
+}
+.fi-tabs button.on {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+.fi-tabs button.on span {
+  background: var(--primary-light);
+}
+.fi-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.fi-tools .form-control {
+  max-width: 280px;
+}
+.fi-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fi-actions form {
+  margin: 0;
+}
+.fi-btn-sm {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+[hidden] {
+  display: none !important;
+}
+
+.fi-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: #eef2f7;
+  overflow: hidden;
+}
+.fi-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--success);
+}
+.fi-bar-sm {
+  height: 7px;
+  margin-bottom: 3px;
+}
+.fi-bar-sm i {
+  background: var(--primary);
+}
+
+/* ---------- Vue candidat ---------- */
+.fi-contrat {
+  margin-bottom: 14px;
+  padding: 18px 20px;
+}
+.fi-contrat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.fi-bar-legend {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* ---------- Fenêtres ---------- */
+.fi-dialog {
+  width: min(560px, calc(100vw - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg, 14px);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+}
+.fi-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.45);
+}
+.fi-dlg-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border-color);
+}
+.fi-dlg-head h2 {
+  font-size: 18px;
+  margin: 0;
+}
+.fi-x-btn {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+.fi-x-btn:hover {
+  background: var(--body-bg);
+}
+.fi-dlg-body {
+  padding: 20px 22px 6px;
+}
+.fi-dlg-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 22px 20px;
+}
+.fi-row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.fi-row3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+.fi-inline {
+  display: flex;
+  gap: 8px;
+}
+.fi-help {
+  margin-top: 5px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+.fi-error {
+  display: none;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: #fef2f2;
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .fi-charts {
+    grid-template-columns: 1fr;
+  }
+  .fi-3 {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .fi-row2,
+  .fi-row3 {
+    grid-template-columns: 1fr;
+  }
+  .fi-head-actions .btn,
+  .fi-head-actions form {
+    flex: 1 1 100%;
+  }
+  .fi-head-actions .form-control {
+    width: 100%;
+  }
+  .fi-dlg-foot .btn {
+    flex: 1;
+  }
+}

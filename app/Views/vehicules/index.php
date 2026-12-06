@@ -21,7 +21,7 @@
         }, 3000);
     </script>
 <?php endif; ?>
-
+ <link rel="stylesheet" href="<?= BASE_URL ?>/css/filters.css">
 <div class="card-header">
     <div>
         <h1 style="font-size: 1.75rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">Gestion des Véhicules</h1>
@@ -134,6 +134,18 @@
         </tbody>
     </table>
 </div>
+<script src="<?= BASE_URL ?>/js/listFilter.js"></script>
+<script>
+ListFilter.init({
+  table: '.table', noun: 'véhicule',
+  search: 'Rechercher (immatriculation, marque, modèle…)',
+  filters: [
+    { col: 'Statut' },                                      // Disponible / Maintenance / En panne
+    { col: 'Assurance',        type: 'expiry' },            // Valide / Expire sous 30 jours / Expirée
+    { col: 'Visite technique', type: 'expiry', label: 'Visite technique' }
+  ]
+});
+</script>
 
 <script src="/smart-auto-ecole/public/js/table-actions.js"></script>
 

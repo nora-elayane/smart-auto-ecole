@@ -962,9 +962,11 @@ Le module Planning & Sessions dispose des fonctionnalités principales de progra
 ## 📅 Jour 25 — Développement et amélioration du Dashboard
 
 ### 🎯 Objectif
+
 Transformer le Dashboard existant en un véritable espace de pilotage permettant de suivre les activités administratives, pédagogiques et financières de l’auto-école.
 
 ### ✅ Réalisations
+
 - [x] Analyse des besoins et identification des indicateurs utiles.
 - [x] Développement des statistiques générales.
 - [x] Affichage des indicateurs liés aux candidats, contrats, employés et véhicules.
@@ -975,9 +977,11 @@ Transformer le Dashboard existant en un véritable espace de pilotage permettant
 - [x] Amélioration de l'interface responsive.
 
 ### 🎯 Use Cases concernés
+
 - UC13 — Statistiques et tableau de bord.
 
 ### 📌 État
+
 <badge color="success">Terminé</badge>
 
 Le Dashboard offre désormais une meilleure visibilité sur l'activité globale de l'auto-école.
@@ -987,9 +991,11 @@ Le Dashboard offre désormais une meilleure visibilité sur l'activité globale 
 ## 📅 Jour 26 — Développement du module Examens
 
 ### 🎯 Objectif
+
 Mettre en place les fonctionnalités nécessaires à la gestion et à la planification des examens des candidats.
 
 ### ✅ Réalisations
+
 - [x] Développement du module Examens.
 - [x] Mise en place des fonctionnalités de planification.
 - [x] Gestion des informations relatives aux examens.
@@ -997,9 +1003,11 @@ Mettre en place les fonctionnalités nécessaires à la gestion et à la planifi
 - [x] Intégration du module dans l'architecture existante.
 
 ### 🎯 Use Cases concernés
+
 - UC11 — Planification des examens.
 
 ### 📌 État
+
 <badge color="success">Terminé</badge>
 
 ---
@@ -1007,19 +1015,23 @@ Mettre en place les fonctionnalités nécessaires à la gestion et à la planifi
 ## 📅 Jour 27 — Finalisation du module Examens
 
 ### 🎯 Objectif
+
 Compléter le module Examens et permettre la consultation et le suivi des examens des candidats.
 
 ### ✅ Réalisations
+
 - [x] Finalisation des fonctionnalités du module.
 - [x] Développement de la consultation des examens.
 - [x] Amélioration de l'affichage des informations.
 - [x] Intégration avec les autres modules de l'application.
 
 ### 🎯 Use Cases concernés
+
 - UC11 — Planification des examens.
 - UC12 — Consultation des examens.
 
 ### 📌 État
+
 <badge color="success">Terminé</badge>
 
 Le module Examens est désormais intégré à l'application.
@@ -1029,9 +1041,11 @@ Le module Examens est désormais intégré à l'application.
 ## 📅 Jour 28 — Gestion du profil et déconnexion
 
 ### 🎯 Objectif
+
 Compléter les fonctionnalités personnelles de l'utilisateur et finaliser le processus de déconnexion.
 
 ### ✅ Réalisations
+
 - [x] Développement de la gestion du profil personnel.
 - [x] Consultation des informations du profil.
 - [x] Mise à jour des informations personnelles.
@@ -1040,10 +1054,12 @@ Compléter les fonctionnalités personnelles de l'utilisateur et finaliser le pr
 - [x] Prise en compte des autorisations liées à l'utilisateur connecté.
 
 ### 🎯 Use Cases concernés
+
 - UC14 — Gestion du profil personnel.
 - UC15 — Déconnexion.
 
 ### 📌 État
+
 <badge color="success">Terminé</badge>
 
 ---
@@ -1051,41 +1067,48 @@ Compléter les fonctionnalités personnelles de l'utilisateur et finaliser le pr
 ## 📅 Jour 29 — Gestion des paiements et des dépenses
 
 ### 🎯 Objectif
-Étendre la gestion financière de l'application en intégrant le suivi des dépenses de l'auto-école, en complément du module de paiements des candidats.
 
-### 📋 Travaux prévus / à documenter
-- [ ] Analyse des besoins liés à la gestion des dépenses.
-- [ ] Définition des catégories de dépenses.
-- [ ] Conception de la structure de données nécessaire.
-- [ ] Développement de la gestion des dépenses.
-- [ ] Intégration des dépenses dans le suivi financier.
-- [ ] Calcul des recettes, dépenses et du solde financier.
-- [ ] Vérification de la cohérence des données financières.
+Étendre la gestion financière de l'application en intégrant le suivi des dépenses de l'auto-école, en complément du module de gestion des paiements des candidats.
+
+### ✅ Réalisations
+
+- [x] Analyse des besoins liés à la gestion des dépenses.
+- [x] Définition des catégories de dépenses.
+- [x] Conception de la structure de données nécessaire.
+- [x] Développement des fonctionnalités de gestion des dépenses.
+- [x] Intégration des dépenses dans le suivi financier.
+- [x] Calcul des recettes, des dépenses et du solde financier.
+- [x] Vérification de la cohérence des données financières.
 
 ### 🎯 Use Cases concernés
+
 - UC07 — Gestion des paiements.
 - UC13 — Statistiques et suivi financier.
 
 ### 📌 État
-À confirmer selon l'avancement réel du module.
+
+🟢 **Terminé** — Le suivi financier intègre désormais les paiements et les dépenses de l'auto-école.
 
 ---
 
 ## 📅 Jour 30 — Recherche et filtrage
 
 ### 🎯 Objectif
-Améliorer la navigation et faciliter l'accès aux informations grâce à des fonctionnalités de recherche et de filtrage dans les différents modules.
 
-### 📋 Travaux prévus / à documenter
-- [ ] Analyse des besoins de recherche par module.
-- [ ] Ajout de champs de recherche.
-- [ ] Mise en place de filtres adaptés aux données.
-- [ ] Filtrage par statut, type ou catégorie lorsque nécessaire.
-- [ ] Amélioration de l'affichage des résultats.
-- [ ] Vérification de la compatibilité avec la pagination et le tri, si utilisés.
-- [ ] Harmonisation de l'expérience de recherche dans l'application.
+Améliorer la navigation et faciliter l'accès aux informations grâce à des fonctionnalités de recherche et de filtrage dans les différents modules de l'application.
+
+### ✅ Réalisations
+
+- [x] Analyse des besoins de recherche par module.
+- [x] Ajout de champs de recherche.
+- [x] Mise en place de filtres adaptés aux données.
+- [x] Filtrage par statut, type ou catégorie lorsque nécessaire.
+- [x] Amélioration de l'affichage des résultats.
+- [x] Vérification de la compatibilité avec la pagination et le tri, si utilisés.
+- [x] Harmonisation de l'expérience de recherche dans l'application.
 
 ### 🎯 Modules concernés
+
 - Candidats.
 - Employés.
 - Véhicules.
@@ -1095,54 +1118,98 @@ Améliorer la navigation et faciliter l'accès aux informations grâce à des fo
 - Examens.
 
 ### 📌 État
-À confirmer selon l'avancement réel du module.
+
+🟢 **Terminé** — Les fonctionnalités de recherche et de filtrage ont été intégrées aux modules concernés.
+
+---
+
+## 📅 Jour 31 — Paramètres du directeur
+
+### 🎯 Objectif
+
+Mettre en place un espace de configuration permettant au directeur de gérer les paramètres de l'application et les informations nécessaires au fonctionnement de l'auto-école.
+
+### ✅ Réalisations
+
+- [x] Conception de l'espace des paramètres du directeur.
+- [x] Développement des fonctionnalités de gestion des paramètres.
+- [x] Intégration de l'accès aux paramètres dans l'interface.
+- [x] Prise en compte des autorisations liées au rôle du directeur.
+- [x] Vérification du fonctionnement des paramètres.
+
+### 🎯 Modules concernés
+
+- Paramètres de l'application.
+- Gestion administrative.
+- Rôles et autorisations.
+
+### 📌 État
+
+🟢 **Terminé** — L'espace des paramètres du directeur est développé.
 
 ---
 
 # 📊 Progression actuelle du projet
 
-| Partie / Use Case | État |
-|---|---|
-| Analyse & Conception | 🟢 100 % |
-| Architecture & Interface | 🟢 100 % |
-| Base de données | 🟢 100 % |
-| Dashboard — Jour 25 | 🟢 Terminé |
-| UC01 — Authentification | 🟢 Implémentée |
-| UC02 — Gestion des utilisateurs | 🟡 À vérifier |
-| UC03 — Gestion des candidats | 🟢 Fonctionnalités principales |
-| UC04 — Gestion des employés | 🟢 Fonctionnalités principales |
-| UC05 — Gestion des véhicules | 🟢 Fonctionnalités principales |
-| UC06 — Gestion des contrats | 🟢 Fonctionnalités principales |
-| UC07 — Gestion des paiements | 🟢 Opérations principales finalisées |
-| UC08 — Planification des séances | 🟢 Implémentée |
-| UC09 — Consultation du planning | 🟢 Implémentée |
-| UC10 — Validation des séances | 🟢 Implémentée |
-| UC11 — Planification des examens | 🟢 Implémentée |
-| UC12 — Consultation des examens | 🟢 Implémentée |
-| UC13 — Dashboard et statistiques | 🟢 Dashboard développé |
-| UC14 — Gestion du profil | 🟢 Implémentée |
-| UC15 — Déconnexion | 🟢 Implémentée |
-| Gestion des dépenses | 🟡 Jour 29 |
-| Recherche et filtrage | 🟡 Jour 30 |
-| Tests globaux & Déploiement | 🔴 À venir |
+| Partie / Use Case                 | État                           |
+| --------------------------------- | ------------------------------ |
+| Analyse & Conception              | 🟢 100 %                       |
+| Architecture & Interface          | 🟢 100 %                       |
+| Base de données                   | 🟢 100 %                       |
+| Dashboard — Jour 25               | 🟢 Terminé                     |
+| UC01 — Authentification           | 🟢 Implémentée                 |
+| UC02 — Gestion des utilisateurs   | 🟡 À vérifier                  |
+| UC03 — Gestion des candidats      | 🟢 Fonctionnalités principales |
+| UC04 — Gestion des employés       | 🟢 Fonctionnalités principales |
+| UC05 — Gestion des véhicules      | 🟢 Fonctionnalités principales |
+| UC06 — Gestion des contrats       | 🟢 Fonctionnalités principales |
+| UC07 — Gestion des paiements      | 🟢 Finalisée                   |
+| UC08 — Planification des séances  | 🟢 Implémentée                 |
+| UC09 — Consultation du planning   | 🟢 Implémentée                 |
+| UC10 — Validation des séances     | 🟢 Implémentée                 |
+| UC11 — Planification des examens  | 🟢 Implémentée                 |
+| UC12 — Consultation des examens   | 🟢 Implémentée                 |
+| UC13 — Dashboard et statistiques  | 🟢 Développé                   |
+| UC14 — Gestion du profil          | 🟢 Implémentée                 |
+| UC15 — Déconnexion                | 🟢 Implémentée                 |
+| Gestion des dépenses — Jour 29    | 🟢 Terminée                    |
+| Recherche et filtrage — Jour 30   | 🟢 Terminés                    |
+| Paramètres du directeur — Jour 31 | 🟢 Terminés                    |
+| Tests globaux et corrections      | 🟡 Prochaine étape             |
 
 ---
 
-# 🎯 Prochaines étapes
+# 🎯 Prochaine étape — Phase de tests et d'amélioration
 
-1. Finaliser et valider la gestion des dépenses.
-2. Compléter les fonctionnalités de recherche et de filtrage.
-3. Effectuer des tests fonctionnels et des tests de non-régression sur l'ensemble des modules.
-4. Vérifier les autorisations et la sécurité des données.
-5. Optimiser les requêtes SQL et les performances.
-6. Préparer la documentation technique et le déploiement.
+Après le développement des principaux modules de Smart Auto-École, la prochaine étape consiste à effectuer une phase de vérification, de correction et d'amélioration de la qualité du code.
+
+### 📋 Travaux prévus
+
+- [ ] Effectuer des tests fonctionnels sur l'ensemble des modules.
+- [ ] Identifier et corriger les petits bugs.
+- [ ] Vérifier les interactions entre les différents modules.
+- [ ] Tester les autorisations et les accès selon les rôles.
+- [ ] Vérifier la validation des formulaires et la gestion des erreurs.
+- [ ] Améliorer les textes, les messages et les libellés de l'interface.
+- [ ] Corriger les fautes et harmoniser les textes en français.
+- [ ] Ajouter des commentaires utiles dans le code pour faciliter sa compréhension et sa maintenance.
+- [ ] Améliorer la lisibilité et l'organisation du code lorsque nécessaire.
+- [ ] Effectuer des tests de non-régression après les corrections.
+
+### 📌 Objectif final
+
+Stabiliser l'application, améliorer l'expérience utilisateur et rendre le code plus propre, lisible et facile à maintenir avant la finalisation du projet.
 
 ---
 
-## 📝 État général
+## 📝 État général du projet
 
-Le projet Smart Auto-École dispose désormais de ses principaux modules de gestion administrative, financière et pédagogique : candidats, employés, véhicules, contrats, paiements, séances, planning et examens.
+Le projet **Smart Auto-École** dispose désormais de ses principaux modules administratifs, financiers et pédagogiques.
 
-Le Dashboard, la gestion du profil et la déconnexion ont également été développés.
+Les fonctionnalités développées couvrent notamment la gestion des candidats, des employés, des véhicules, des contrats, des paiements, des dépenses, des séances, du planning, des examens, des statistiques, des profils et des paramètres du directeur.
 
-Les prochaines étapes portent sur l'extension du suivi financier avec la gestion des dépenses, l'amélioration de la recherche et du filtrage, puis la phase de tests globaux et de finalisation.
+Les fonctionnalités de recherche et de filtrage ont également été intégrées afin de faciliter l'accès aux informations.
+
+La phase actuelle est consacrée aux tests globaux, à la correction des bugs, à l'amélioration des textes de l'interface et à la documentation du code à travers des commentaires utiles.
+
+**Prochaine priorité :** consolider la qualité, la stabilité et la maintenabilité de l'application avant sa finalisation.

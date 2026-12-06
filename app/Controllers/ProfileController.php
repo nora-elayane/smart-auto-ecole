@@ -109,7 +109,6 @@ class ProfileController {
         redirect(self::ROUTE);
     }
 
-       Changer mon mot de passe
     public function password() {
         authorize(self::TOUS);
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') { redirect(self::ROUTE); return; }

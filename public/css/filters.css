@@ -1,0 +1,135 @@
+/* =========================================================
+   Smart Auto-École — barre de recherche & filtres (listFilter.js)
+   Utilise les variables de style.css
+   ========================================================= */
+.lf-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md, 10px);
+}
+.lf-search {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 360px;
+  margin: 0;
+}
+.lf-search svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  pointer-events: none;
+}
+.lf-search .form-control {
+  padding-left: 36px;
+  width: 100%;
+}
+.lf-field {
+  flex: 0 1 auto;
+}
+.lf-field .form-control {
+  min-width: 150px;
+}
+.lf-range {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lf-range .form-control {
+  min-width: 0;
+  width: 140px;
+}
+.lf-num .form-control {
+  width: 90px;
+}
+.lf-lbl {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.lf-sep {
+  color: var(--text-light);
+}
+.lf-reset {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+.lf-count {
+  margin-left: auto;
+  color: var(--text-secondary);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.lf-hidden {
+  display: none !important;
+}
+.lf-empty td {
+  padding: 28px !important;
+  text-align: center;
+  color: var(--text-secondary);
+}
+.lf-empty[hidden] {
+  display: none !important;
+}
+.lf-reset[hidden] {
+  display: none !important;
+}
+
+th.lf-sortable {
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+th.lf-sortable:hover {
+  color: var(--primary);
+}
+th.lf-sortable::after {
+  content: " ↕";
+  opacity: 0.3;
+  font-size: 11px;
+}
+th[data-lf-sort="asc"]::after {
+  content: " ▲";
+  opacity: 1;
+  color: var(--primary);
+}
+th[data-lf-sort="desc"]::after {
+  content: " ▼";
+  opacity: 1;
+  color: var(--primary);
+}
+th.lf-sortable:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+@media (max-width: 767px) {
+  .lf-search {
+    max-width: none;
+    flex-basis: 100%;
+  }
+  .lf-field,
+  .lf-field .form-control {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  .lf-range {
+    flex-wrap: wrap;
+  }
+  .lf-range .form-control {
+    flex: 1 1 120px;
+  }
+  .lf-count {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+}

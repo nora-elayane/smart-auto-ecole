@@ -21,7 +21,7 @@
         }, 3000);
     </script>
 <?php endif; ?>
-
+ <link rel="stylesheet" href="<?= BASE_URL ?>/css/filters.css">
 <div class="card-header">
     <div>
         <h1 style="font-size: 1.75rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">Gestion des Employés</h1>
@@ -141,5 +141,15 @@
 </div>
 
 <script src="/smart-auto-ecole/public/js/table-actions.js"></script>
-
+<script src="<?= BASE_URL ?>/js/listFilter.js"></script>
+<script>
+ListFilter.init({
+  table: '.table', noun: 'employé', nounPlural: 'employés',
+  search: 'Rechercher (nom, CIN, téléphone, e-mail…)',
+  filters: [
+    { col: 'Rôle' },                                        // Directeur / Secrétaire / Moniteur
+    { col: 'État' }
+  ]
+});
+</script>
 <?php require_once __DIR__ . '/../layouts/footer.php'; ?>

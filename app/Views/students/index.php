@@ -21,7 +21,7 @@
     </script>
 <?php endif; ?>
 
-
+ <link rel="stylesheet" href="<?= BASE_URL ?>/css/filters.css">
 
 <div class="card-header">
     <div>
@@ -139,5 +139,15 @@
 </div>
 
 <script src="/smart-auto-ecole/public/js/table-actions.js"></script>
-
+<script src="<?= BASE_URL ?>/js/listFilter.js"></script>
+<script>
+ListFilter.init({
+  table: '.table', noun: 'candidat',
+  search: 'Rechercher (nom, CIN, téléphone, e-mail…)',
+  filters: [
+    { col: 'État' }                                         // ou { col: 'Statut' } selon ton en-tête
+    // { col: 'Permis' }                                    // si la liste affiche la catégorie de permis
+  ]
+});
+</script>
 <?php require_once __DIR__ . '/../layouts/footer.php'; ?>

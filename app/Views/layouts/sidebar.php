@@ -89,7 +89,7 @@ $hasImage = !empty($logoFileName) && file_exists($imagePath);
 
             <?php if (hasRole([1, 2])): ?>
             <li class="nav-item <?php echo (strpos($current_uri, '/payments') !== false) ? 'active' : ''; ?>">
-                <a href="/smart-auto-ecole/public/payments" class="nav-link">
+                <a href="/smart-auto-ecole/public/finances" class="nav-link">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 15h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                     <span>Paiements & Finances</span>
                 </a>

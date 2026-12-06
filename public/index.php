@@ -24,7 +24,11 @@ require_once __DIR__ . '/../app/Controllers/VehiculeController.php';
 require_once __DIR__ . '/../app/Controllers/PayementController.php'; 
 require_once __DIR__ . '/../app/Controllers/PlanningController.php'; 
 require_once __DIR__ . '/../app/Controllers/ExamenController.php'; 
-require_once __DIR__ . '/../app/Controllers/ProfileController.php'; 
+require_once __DIR__ . '/../app/Controllers/ProfileController.php';
+require_once __DIR__ . '/../app/Controllers/FinanceController.php'; 
+require_once __DIR__ . '/../app/Controllers/SettingsController.php'; 
+
+
 
 
 
@@ -137,7 +141,20 @@ $routes = [
     //Profil
     '/profile'          => [ProfileController::class, 'index'],
     '/profile/update'   => [ProfileController::class, 'update'],
-    '/profile/password' => [ProfileController::class, 'password']
+    '/profile/password' => [ProfileController::class, 'password'] ,
+
+    '/finances'                 => [FinanceController::class, 'index'],
+'/finances/paiement/store'  => [FinanceController::class, 'storePaiement'],
+'/finances/paiement/delete' => [FinanceController::class, 'deletePaiement'],
+'/finances/depense/store'   => [FinanceController::class, 'storeDepense'],
+'/finances/depense/update'  => [FinanceController::class, 'updateDepense'],
+'/finances/depense/delete'  => [FinanceController::class, 'deleteDepense'],
+'/finances/recu'            => [FinanceController::class, 'recu'],
+'/settings'                   => [SettingsController::class, 'index'],
+'/settings/school'            => [SettingsController::class, 'updateSchool'],
+'/settings/categorie/store'   => [SettingsController::class, 'storeCategorie'],
+'/settings/categorie/update'  => [SettingsController::class, 'updateCategorie'],
+'/settings/categorie/delete'  => [SettingsController::class, 'deleteCategorie']
 
 ];
 
