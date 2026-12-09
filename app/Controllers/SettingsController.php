@@ -89,6 +89,7 @@ class SettingsController {
             return $this->back($this->technical("Erreur lors de l'enregistrement", $e), '?tab=ecole', true);
         }
         if ($ancien && $ancien !== $in['logo']) $this->deleteFile($ancien);
+        unset($_SESSION['school']);  
 
         $this->flash('success', "Informations de l'auto-école enregistrées.");
         redirect(self::ROUTE . '?tab=ecole');

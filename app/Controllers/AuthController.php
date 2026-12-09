@@ -11,6 +11,7 @@ class AuthController {
         
         require_once __DIR__ . '/../Views/auth/login.php';
     }
+    
 
     public function authenticate() {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {

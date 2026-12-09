@@ -1,7 +1,10 @@
 <?php
 $current_uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
+$schoolInfo = currentSchool();   // <-- add this line
+
 $schoolName = !empty($schoolInfo['nom_ecole']) ? $schoolInfo['nom_ecole'] : 'Smart Auto-École';
+// ... the rest is unchanged
 
 $logoRaw = trim($schoolInfo['logo'] ?? '');
 $logoFileName = !empty($logoRaw) ? basename($logoRaw) : 'logo.png';

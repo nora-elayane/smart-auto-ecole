@@ -10,6 +10,22 @@ function hasRole($roles) {
     return $_SESSION['user_role'] === $roles;
 }
 
+function currentSchool(): array {
+    if (!isset($_SESSION['school'])) {
+        require_once __DIR__ . '/Models/schoolInfo.php';   // see the path note below
+        try {
+            $db   = (new Database())->getConnection();
+            $info = (new SchoolInfo($db))->getInfo() ?: [];
+        } catch (Throwable $e) {
+            $info = [];
+        }
+        $_SESSION['school'] = [
+            'nom_ecole' => $info['nom_ecole'] ?? '',
+            'logo'      => $info['logo'] ?? '',
+        ];
+    }
+    return $_SESSION['school'];
+}
 function authorize($roles) {
     if (!hasRole($roles)) {
         $_SESSION['flash'] = [
